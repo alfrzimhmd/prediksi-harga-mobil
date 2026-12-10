@@ -1,91 +1,89 @@
 import streamlit as st
-from streamlit_option_menu import option_menu
+from ui_shared import apply_custom_css
 
-from ui_shared import inject_css
-from halaman import prediksi, tentang, model_data, pembuat
-
-# Konfigurasi halaman utama Streamlit
+# 1. Konfigurasi Halaman (WAJIB paling atas)
 st.set_page_config(
-    page_title="Prediksi Harga Mobil Bekas",
-    page_icon="🚘",
+    page_title="AutoPredict | Harga Mobil Bekas",
+    page_icon="🏎️",
     layout="wide",
+    initial_sidebar_state="expanded"
 )
 
-# Menyuntikkan CSS kustom untuk tampilan (font, warna, layout)
-inject_css()
+# 2. Terapkan CSS Racing
+apply_custom_css()
 
-# ── Navigasi (Sidebar) ──────────────────────────────────────
+# 3. Import Halaman (dari folder halaman)
+from halaman import prediksi, model_data, tentang, pembuat
+
+# 4. Sidebar Navigasi Manual
 with st.sidebar:
-    # 1. Header / Logo Sidebar
-    st.markdown(
-        """
-        <div style="text-align:center; padding: 30px 0 20px 0;">
-            <div style="
-                display:inline-flex; align-items:center; justify-content:center;
-                width: 65px; height: 65px; border-radius: 18px;
-                background: linear-gradient(135deg, rgba(239,68,68,0.2), rgba(56,189,248,0.2));
-                border: 1px solid rgba(248,113,113,0.4);
-                box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-                margin-bottom: 12px;
-            ">
-                <span class="msi msi-filled" style="font-size:2.2rem; color:#ffffff;">directions_car</span>
-            </div>
-            <h2 style="margin:0; color:#f8fafc; font-size:1.3rem; font-weight:700; letter-spacing:0.5px;">Garage ML</h2>
-            <p style="margin:4px 0 0 0; color:#94a3b8; font-size:0.75rem; letter-spacing:1px; text-transform:uppercase;">Used Car Predictor</p>
-            <hr style="border-color: rgba(148, 163, 184, 0.1); margin: 20px 0;">
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    # 2. Menu Navigasi
-    # Menggunakan streamlit_option_menu untuk routing antar halaman
-    selected = option_menu(
-        menu_title=None,
-        options=["Prediksi", "Tentang", "Model & Data", "Pembuat"],
-        icons=["speedometer2", "info-circle", "cpu", "person-badge"],
-        default_index=0,
-        styles={
-            "container": {"padding": "0!important", "background-color": "transparent"},
-            "icon": {"color": "#38bdf8", "font-size": "20px"},
-            "nav-link": {
-                "font-size": "16px",
-                "text-align": "left",
-                "margin": "4px 0px",
-                "padding": "10px 15px",
-                "border-radius": "12px",
-                "color": "#cbd5e1",
-                "background-color": "rgba(15, 23, 42, 0.4)",
-                "border": "1px solid rgba(148, 163, 184, 0.05)",
-            },
-            "nav-link-hover": {"background-color": "rgba(56, 189, 248, 0.1)", "color": "#f8fafc"},
-            "nav-link-selected": {
-                "background": "linear-gradient(90deg, #ef4444 0%, #0284c7 100%)",
-                "color": "#ffffff",
-                "font-weight": "600",
-                "box-shadow": "0 4px 15px rgba(239, 68, 68, 0.3)",
-                "border": "1px solid rgba(248, 113, 113, 0.5)"
-            },
-        },
-    )
+    st.markdown("<h1 style='text-align: center; font-size: 2.5rem; margin-bottom: 0;'>🏎️</h1>", unsafe_allow_html=True)
+    st.markdown("<h2 style='text-align: center; font-size: 1.5rem; color: #E53935 !important;'>AUTOPREDICT</h2>", unsafe_allow_html=True)
+    st.markdown("---")
     
-    # 3. Footer Sidebar
-    st.markdown(
-        """
-        <div style="margin-top: 50px; text-align: center; color: #64748b; font-size: 0.7rem; padding-bottom: 20px;">
-            © 2024 Garage ML<br>Powered by Streamlit
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    menu = st.radio("NAVIGASI", [
+        "🏠 Beranda", 
+        "🏎️ Prediksi Harga", 
+        "⚙️ Informasi Model", 
+        "📊 Informasi Dataset",
+        "👨‍💻 Profil Pembuat"
+    ])
+    st.markdown("---")
+    st.caption("System status: **ONLINE** 🟢")
 
-# ── Routing ─────────────────────────────────────────────────
-# Memanggil fungsi render() dari masing-masing modul berdasarkan menu yang dipilih
-if selected == "Prediksi":
-    prediksi.render()
-elif selected == "Tentang":
-    tentang.render()
-elif selected == "Model & Data":
-    model_data.render()
-elif selected == "Pembuat":
-    pembuat.render()
+# 5. Logika Pemanggilan Halaman
+if menu == "🏠 Beranda":
+    st.markdown("""
+    <div style="text-align: center; padding: 60px 20px; margin-bottom: 30px; background: rgba(0,0,0,0.6); border-radius: 15px; border-bottom: 3px solid #E53935;">
+        <h1 style="font-size: 4rem; margin-bottom: 10px;">PREDIKSI HARGA MOBIL BEKAS</h1>
+        <h3 style="color: #E53935 !important; font-size: 1.5rem; letter-spacing: 3px;">SMART AUTOMOTIVE PRICE PREDICTION</h3>
+        <p style="font-size: 1.2rem; max-width: 800px; margin: 20px auto;">Sistem cerdas berbasis Machine Learning untuk mengestimasi harga jual mobil bekas di pasar otomotif Indonesia secara akurat dan instan.</p>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    st.markdown("### 📈 TELEMETRY DATA")
+    col1, col2, col3, col4 = st.columns(4)
+    col1.metric("TOTAL DATASET", "609 MOBIL")
+    col2.metric("AKURASI (R²)", "0.5200")
+    col3.metric("ERROR (MAE)", "Rp 31.2 Jt")
+    col4.metric("ALGORITMA", "RANDOM FOREST")
+    
+    st.markdown("<br>", unsafe_allow_html=True)
+    
+    col_a, col_b = st.columns(2)
+    with col_a:
+        st.markdown("""
+        <div class="racing-card">
+            <h3>⚙️ CARA KERJA SISTEM</h3>
+            <ol style="font-size: 1.1rem; line-height: 1.8;">
+                <li><b>Input Data:</b> Masukkan spesifikasi mobil Anda di halaman Prediksi.</li>
+                <li><b>Processing:</b> Pipeline mengubah data teks menjadi angka.</li>
+                <li><b>AI Model:</b> Random Forest memproses pola harga.</li>
+                <li><b>Output:</b> Dapatkan estimasi harga secara instan.</li>
+            </ol>
+        </div>
+        """, unsafe_allow_html=True)
+    with col_b:
+        st.markdown("""
+        <div class="racing-card">
+            <h3>🏆 KEUNGGULAN SISTEM</h3>
+            <ul style="font-size: 1.1rem; line-height: 1.8;">
+                <li>Dilatih dengan data pasar riil Indonesia.</li>
+                <li>Menggunakan algoritma Ensemble (Random Forest).</li>
+                <li>Akurasi teruji mengungguli Linear Regression.</li>
+                <li>Antarmuka modern siap pakai.</li>
+            </ul>
+        </div>
+        """, unsafe_allow_html=True)
+
+elif menu == "🏎️ Prediksi Harga":
+    prediksi.show()
+
+elif menu == "⚙️ Informasi Model":
+    model_data.show()
+
+elif menu == "📊 Informasi Dataset":
+    tentang.show()
+
+elif menu == "👨‍💻 Profil Pembuat":
+    pembuat.show()
