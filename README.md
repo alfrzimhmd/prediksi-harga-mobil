@@ -1,25 +1,24 @@
-
-# 🏎️ Prediksi Harga Mobil Bekas
+# 🚘 Prediksi Harga Mobil Bekas
 
 Aplikasi web interaktif untuk mengestimasi harga pasar mobil bekas berdasarkan spesifikasi kendaraan menggunakan algoritma **Gradient Boosting Regressor** dengan transformasi target `log1p`.
 
-Aplikasi dikembangkan menggunakan **Python** dan **Streamlit**, serta menyediakan antarmuka interaktif yang dapat diakses melalui browser.
+Aplikasi dikembangkan menggunakan **Python** dan **Streamlit**, serta menyediakan antarmuka multi-halaman yang modern dan dapat diakses melalui browser.
 
 ---
 
 ## 📋 Daftar Isi
 
-- [Fitur](#-fitur)
-- [Demo](#-demo)
-- [Teknologi](#-teknologi)
-- [Struktur Project](#-struktur-project)
-- [Instalasi Lokal](#-instalasi-lokal)
-- [Menjalankan Aplikasi](#-menjalankan-aplikasi)
-- [Cara Penggunaan](#-cara-penggunaan)
-- [Detail Model Machine Learning](#-detail-model-machine-learning)
-- [Troubleshooting](#-troubleshooting)
-- [Sumber Dataset](#-sumber-dataset)
-- [Disclaimer](#️-disclaimer)
+- [✨ Fitur](#-fitur)
+- [🚀 Demo](#-demo)
+- [🛠️ Teknologi](#️-teknologi)
+- [📁 Struktur Project](#-struktur-project)
+- [💻 Instalasi Lokal](#-instalasi-lokal)
+- [▶️ Menjalankan Aplikasi](#️-menjalankan-aplikasi)
+- [📖 Cara Penggunaan](#-cara-penggunaan)
+- [🤖 Detail Model Machine Learning](#-detail-model-machine-learning)
+- [🔧 Troubleshooting](#-troubleshooting)
+- [📊 Sumber Dataset](#-sumber-dataset)
+- [⚠️ Disclaimer](#️-disclaimer)
 
 ---
 
@@ -27,12 +26,13 @@ Aplikasi dikembangkan menggunakan **Python** dan **Streamlit**, serta menyediaka
 
 Aplikasi ini menyediakan beberapa fitur utama untuk membantu pengguna memperoleh estimasi harga mobil bekas berdasarkan spesifikasi kendaraan.
 
-- **Estimasi Harga Instan** — menghasilkan estimasi harga mobil bekas dalam USD dan IDR dengan asumsi kurs sekitar Rp16.000/USD.
-- **Form Input Kendaraan** — menyediakan berbagai pilihan spesifikasi kendaraan, meliputi merek, tahun produksi, jarak tempuh, tenaga mesin, jenis bahan bakar, tipe transmisi, dan riwayat kecelakaan.
-- **Antarmuka Modern** — menggunakan desain UI modern dengan efek glassmorphism, animasi halus, dan background gambar mobil modifikasi.
-- **Transparansi Data** — pengguna dapat melihat detail fitur dan data kendaraan yang diproses oleh model Machine Learning.
-- **Responsif** — tampilan aplikasi dirancang agar dapat digunakan melalui berbagai ukuran layar.
-- **Prediksi Otomatis** — proses preprocessing dan prediksi dilakukan melalui pipeline Machine Learning yang telah dilatih sebelumnya.
+- **Estimasi Harga Instan** — Menghasilkan estimasi harga mobil bekas dalam USD dan IDR dengan asumsi kurs sekitar Rp16.000/USD.
+- **Form Input Kendaraan** — Menyediakan berbagai pilihan spesifikasi kendaraan, meliputi merek, tahun produksi, jarak tempuh, tenaga mesin, jenis bahan bakar, tipe transmisi, dan riwayat kecelakaan.
+- **Multi-Halaman** — Dilengkapi dengan halaman **Prediksi**, **Tentang**, **Model & Data**, dan **Tim Pengembang**.
+- **Antarmuka Modern** — Menggunakan desain UI modern dengan efek *glassmorphism*, animasi halus, dan *background gradient* CSS yang ringan dan futuristik tanpa menggunakan gambar.
+- **Transparansi Data** — Pengguna dapat melihat detail fitur dan data kendaraan yang diproses oleh model Machine Learning.
+- **Responsif** — Tampilan aplikasi dirancang agar dapat digunakan melalui berbagai ukuran layar.
+- **Prediksi Otomatis** — Proses preprocessing dan prediksi dilakukan melalui pipeline Machine Learning yang telah dilatih sebelumnya.
 
 ---
 
@@ -52,14 +52,21 @@ Berikut merupakan teknologi dan library utama yang digunakan dalam pengembangan 
 
 | Komponen | Versi | Keterangan |
 |---|---|---|
-| Python | 3.10+ | Bahasa pemrograman utama |
-| Streamlit | 1.67.0 | Framework untuk membangun aplikasi web interaktif |
-| scikit-learn | 1.6.1 | Library Machine Learning |
-| joblib | 1.6.0 | Serialisasi dan pemuatan model |
+| Python | 3.10–3.12 | Bahasa pemrograman utama |
+| Streamlit | 1.40.0 | Framework untuk membangun aplikasi web interaktif |
+| streamlit-option-menu | 0.4.0 | Navigasi sidebar kustom |
+| scikit-learn | 1.5.2 / 1.6.1 | Library Machine Learning |
+| joblib | 1.4.2 | Serialisasi dan pemuatan model |
 | pandas | 2.x | Manipulasi dan pengolahan data |
 | NumPy | 1.x / 2.x | Komputasi numerik |
 
-> ⚠️ **Catatan kompatibilitas:** Versi `scikit-learn` harus disesuaikan dengan versi yang digunakan ketika model dilatih. Project ini menggunakan `scikit-learn==1.6.1`. Perbedaan versi dapat menyebabkan masalah ketika memuat model `.joblib`, termasuk error terkait struktur internal seperti `_RemainderColsList`.
+> ⚠️ **Catatan Kompatibilitas**
+>
+> Versi `scikit-learn` harus disesuaikan dengan versi yang digunakan ketika model dilatih.
+>
+> Project ini menggunakan `scikit-learn==1.6.1`. Sesuaikan versi tersebut di `requirements.txt` jika model gagal dimuat.
+>
+> Perbedaan versi dapat menyebabkan masalah ketika memuat model `.joblib`, termasuk error terkait struktur internal seperti `_RemainderColsList`.
 
 ---
 
@@ -70,26 +77,35 @@ Berikut adalah struktur direktori project:
 ```text
 prediksi-harga-mobile/
 │
-├── app.py                        # Aplikasi Streamlit utama
-├── bg_mobil.jpg                  # Background gambar mobil modifikasi
-├── model_harga_mobil.joblib      # Model ML terlatih (Pipeline + Regressor)
-├── opsi_form_web.joblib          # Metadata opsi form dan tahun acuan
-├── requirements.txt              # Daftar dependencies Python
-├── .gitignore                    # File dan direktori yang diabaikan Git
-└── README.md                     # Dokumentasi project
+├── app.py                        # Entry point + Navbar + Routing
+├── ui_shared.py                  # CSS global, background, dan komponen reusable
+│
+├── halaman/                      # Folder modul halaman
+│   ├── __init__.py
+│   ├── prediksi.py                # Isi form + hasil prediksi
+│   ├── tentang.py                 # Halaman penjelasan website
+│   ├── model_data.py              # Halaman info model & dataset
+│   └── pembuat.py                 # Halaman profil tim pembuat
+│
+├── model_harga_mobil.joblib       # Model ML terlatih (Pipeline + Regressor)
+├── opsi_form_web.joblib           # Metadata opsi form dan tahun acuan
+├── requirements.txt               # Daftar dependencies Python
+├── .gitignore                     # File dan direktori yang diabaikan Git
+└── README.md                      # Dokumentasi project
 ```
 
 ### Deskripsi File
 
-| File | Fungsi |
+| File / Direktori | Fungsi |
 |---|---|
-| `app.py` | Menjalankan aplikasi web dan menangani proses input serta prediksi harga mobil |
-| `bg_mobil.jpg` | Menyediakan gambar background untuk tampilan aplikasi |
-| `model_harga_mobil.joblib` | Menyimpan model Machine Learning beserta preprocessing pipeline yang telah dilatih |
-| `opsi_form_web.joblib` | Menyimpan metadata pilihan form, seperti merek, bahan bakar, transmisi, riwayat kecelakaan, dan tahun acuan |
-| `requirements.txt` | Menyimpan daftar library dan versi yang dibutuhkan |
-| `.gitignore` | Mengatur file atau direktori yang tidak perlu dimasukkan ke repository |
-| `README.md` | Menyediakan dokumentasi mengenai project |
+| `app.py` | Menjalankan aplikasi web, menangani navigasi sidebar, dan routing antarhalaman. |
+| `ui_shared.py` | Menyimpan CSS kustom (glassmorphism, gradient background) dan komponen UI reusable. |
+| `halaman/` | Folder yang berisi modul-modul untuk setiap halaman (Prediksi, Tentang, Model, Pembuat). |
+| `model_harga_mobil.joblib` | Menyimpan model Machine Learning beserta preprocessing pipeline yang telah dilatih. |
+| `opsi_form_web.joblib` | Menyimpan metadata pilihan form, seperti merek, bahan bakar, transmisi, riwayat kecelakaan, dan tahun acuan. |
+| `requirements.txt` | Menyimpan daftar library dan versi yang dibutuhkan. |
+| `.gitignore` | Mengatur file atau direktori yang tidak perlu dimasukkan ke repository. |
+| `README.md` | Menyediakan dokumentasi mengenai project. |
 
 ---
 
@@ -99,27 +115,27 @@ prediksi-harga-mobile/
 
 Sebelum menjalankan aplikasi, pastikan perangkat telah memiliki:
 
-- Python versi 3.10–3.12 (disarankan Python 3.12).
-- pip (Python Package Installer).
+- Python versi **3.10–3.12** (disarankan Python 3.12).
+- `pip` (Python Package Installer).
 - Git.
 
 ### Langkah Instalasi
 
-**1. Clone Repository**
+#### 1. Clone Repository
 
-Unduh repository project menggunakan perintah:
+Unduh repository project menggunakan perintah berikut:
 
 ```bash
 git clone https://github.com/<username>/prediksi-harga-mobile.git
 ```
 
-**2. Masuk ke Direktori Project**
+#### 2. Masuk ke Direktori Project
 
 ```bash
 cd prediksi-harga-mobile
 ```
 
-**3. Buat Virtual Environment**
+#### 3. Buat Virtual Environment
 
 Virtual environment digunakan untuk mengisolasi dependencies project agar tidak bercampur dengan library Python lainnya.
 
@@ -127,23 +143,23 @@ Virtual environment digunakan untuk mengisolasi dependencies project agar tidak 
 python -m venv venv
 ```
 
-**4. Aktifkan Virtual Environment**
+#### 4. Aktifkan Virtual Environment
 
-Linux/macOS:
+**Linux/macOS:**
 
 ```bash
 source venv/bin/activate
 ```
 
-Windows:
+**Windows:**
 
 ```bash
 venv\Scripts\activate
 ```
 
-**5. Install Dependencies**
+#### 5. Install Dependencies
 
-Perbarui pip dan install seluruh library yang dibutuhkan:
+Perbarui `pip` dan install seluruh library yang dibutuhkan:
 
 ```bash
 pip install --upgrade pip
@@ -174,7 +190,7 @@ http://localhost:8501
 
 ### Opsi Tambahan
 
-**Menggunakan Port Khusus**
+#### 1. Menggunakan Port Khusus
 
 Jika ingin menjalankan aplikasi menggunakan port selain port default `8501`, gunakan:
 
@@ -182,7 +198,7 @@ Jika ingin menjalankan aplikasi menggunakan port selain port default `8501`, gun
 streamlit run app.py --server.port 8502
 ```
 
-**Mengakses Aplikasi Melalui Jaringan Lokal**
+#### 2. Mengakses Aplikasi Melalui Jaringan Lokal
 
 Untuk memungkinkan perangkat lain dalam jaringan lokal mengakses aplikasi, gunakan:
 
@@ -190,7 +206,7 @@ Untuk memungkinkan perangkat lain dalam jaringan lokal mengakses aplikasi, gunak
 streamlit run app.py --server.address 0.0.0.0
 ```
 
-### Verifikasi Model Sebelum Menjalankan Aplikasi
+#### 3. Verifikasi Model Sebelum Menjalankan Aplikasi
 
 Sebelum menjalankan aplikasi, pengguna dapat memastikan bahwa model Machine Learning dan metadata berhasil dimuat serta dapat digunakan untuk melakukan prediksi.
 
@@ -214,7 +230,7 @@ df = pd.DataFrame([{
     'horsepower': 220.0,
     'fuel_type': o['fuel_types'][0],
     'transmission_clean': o['transmissions'][0],
-    'accident': o['accidents'][0],
+    'accident': o['accidents'][0]
 }])
 
 # Melakukan prediksi
@@ -236,44 +252,55 @@ Jika output sesuai dengan hasil yang diharapkan, berarti model berhasil dimuat d
 
 Berikut langkah-langkah untuk menggunakan aplikasi Prediksi Harga Mobil Bekas.
 
-**1. Membuka Aplikasi**
+### 1. Membuka Aplikasi
 
 Jalankan aplikasi menggunakan Streamlit, kemudian buka alamat aplikasi melalui browser.
 
-**2. Mengisi Spesifikasi Kendaraan**
+### 2. Navigasi Halaman
 
-Masukkan spesifikasi kendaraan melalui form yang tersedia.
+Gunakan menu di sidebar sebelah kiri untuk berpindah antarhalaman:
+
+| Halaman | Deskripsi |
+|---|---|
+| **Prediksi** | Halaman utama untuk menghitung estimasi harga kendaraan. |
+| **Tentang** | Penjelasan mengenai website. |
+| **Model & Data** | Informasi teknis seputar Machine Learning yang digunakan. |
+| **Pembuat** | Profil tim yang mengembangkan website. |
+
+### 3. Mengisi Spesifikasi Kendaraan
+
+Pada halaman **Prediksi**, masukkan spesifikasi kendaraan melalui form yang tersedia.
 
 | Input | Keterangan |
 |---|---|
-| **Merek Mobil** | Memilih merek mobil dari daftar yang tersedia |
-| **Tahun Produksi** | Memilih tahun produksi kendaraan, mulai dari 1990 hingga 2026 |
-| **Jarak Tempuh** | Memasukkan jarak tempuh kendaraan dalam satuan mil |
-| **Tenaga Mesin** | Memasukkan tenaga mesin dalam satuan Horsepower (HP) |
-| **Jenis Bahan Bakar** | Memilih jenis bahan bakar, seperti Gasoline, Diesel, Hybrid, dan lainnya |
-| **Tipe Transmisi** | Memilih jenis transmisi, seperti Automatic, Manual, dan lainnya |
-| **Riwayat Kecelakaan** | Memilih informasi riwayat kecelakaan kendaraan |
+| Merek Mobil | Memilih merek mobil dari daftar yang tersedia. |
+| Tahun Produksi | Memilih tahun produksi kendaraan, mulai dari 1990 hingga 2026. |
+| Jarak Tempuh | Memasukkan jarak tempuh kendaraan dalam satuan mil. |
+| Tenaga Mesin | Memasukkan tenaga mesin dalam satuan Horsepower (HP). |
+| Jenis Bahan Bakar | Memilih jenis bahan bakar, seperti Gasoline, Diesel, Hybrid, dan lainnya. |
+| Tipe Transmisi | Memilih jenis transmisi, seperti Automatic, Manual, dan lainnya. |
+| Riwayat Kecelakaan | Memilih informasi riwayat kecelakaan kendaraan. |
 
-**3. Menghitung Estimasi Harga**
+### 4. Menghitung Estimasi Harga
 
 Setelah seluruh spesifikasi kendaraan diisi, klik tombol:
 
-`🚀 Hitung Estimasi Harga Sekarang`
+**🚀 Hitung Estimasi Harga Sekarang**
 
 Aplikasi akan memproses data kendaraan dan mengirimkannya ke model Machine Learning untuk menghasilkan estimasi harga.
 
-**4. Melihat Hasil Prediksi**
+### 5. Melihat Hasil Prediksi
 
 Hasil estimasi harga akan ditampilkan dalam dua mata uang:
 
-- 💵 **USD (United States Dollar)** — estimasi harga kendaraan dalam Dolar Amerika.
-- 🇮🇩 **IDR (Indonesian Rupiah)** — estimasi harga kendaraan dalam Rupiah dengan asumsi kurs konversi sekitar Rp16.000/USD.
+- 💵 **USD (United States Dollar)** — Estimasi harga kendaraan dalam Dolar Amerika.
+- 🇮🇩 **IDR (Indonesian Rupiah)** — Estimasi harga kendaraan dalam Rupiah dengan asumsi kurs konversi sekitar Rp16.000/USD.
 
-**5. Melihat Detail Fitur yang Diproses Model**
+### 6. Melihat Detail Fitur yang Diproses Model
 
 Pengguna dapat membuka bagian:
 
-`🔍 Lihat Detail Fitur yang Diproses Model`
+**🔍 Lihat Detail Fitur yang Diproses Model**
 
 Bagian ini menampilkan informasi spesifikasi kendaraan yang digunakan sebagai input model Machine Learning.
 
@@ -287,7 +314,7 @@ Aplikasi ini menggunakan algoritma regresi untuk memperkirakan harga mobil bekas
 
 **Gradient Boosting Regressor**
 
-Gradient Boosting Regressor merupakan algoritma Machine Learning berbasis ensemble learning yang membangun sejumlah model prediksi secara bertahap.
+Gradient Boosting Regressor merupakan algoritma Machine Learning berbasis *ensemble learning* yang membangun sejumlah model prediksi secara bertahap.
 
 Setiap model baru berusaha memperbaiki kesalahan prediksi dari model sebelumnya sehingga menghasilkan model regresi yang lebih baik.
 
@@ -317,30 +344,30 @@ Model menggunakan delapan fitur sebagai variabel input dalam proses prediksi.
 
 | Fitur | Tipe Data | Deskripsi |
 |---|---|---|
-| `brand` | Kategorikal | Merek mobil |
-| `model_year` | Numerik | Tahun produksi kendaraan |
-| `car_age` | Numerik | Umur mobil berdasarkan tahun acuan dikurangi tahun produksi |
-| `milage` | Numerik | Jarak tempuh kendaraan dalam mil |
-| `horsepower` | Numerik | Tenaga mesin dalam Horsepower (HP) |
-| `fuel_type` | Kategorikal | Jenis bahan bakar kendaraan |
-| `transmission_clean` | Kategorikal | Jenis transmisi kendaraan |
-| `accident` | Kategorikal | Informasi riwayat kecelakaan kendaraan |
+| `brand` | Kategorikal | Merek mobil. |
+| `model_year` | Numerik | Tahun produksi kendaraan. |
+| `car_age` | Numerik | Umur mobil berdasarkan tahun acuan dikurangi tahun produksi. |
+| `milage` | Numerik | Jarak tempuh kendaraan dalam mil. |
+| `horsepower` | Numerik | Tenaga mesin dalam Horsepower (HP). |
+| `fuel_type` | Kategorikal | Jenis bahan bakar kendaraan. |
+| `transmission_clean` | Kategorikal | Jenis transmisi kendaraan. |
+| `accident` | Kategorikal | Informasi riwayat kecelakaan kendaraan. |
 
 ### 4. Pipeline Preprocessing
 
 Sebelum data diproses oleh algoritma Gradient Boosting Regressor, setiap fitur akan melewati tahapan preprocessing sesuai dengan jenis datanya.
 
-**Fitur Numerik**
+#### Fitur Numerik
 
 Fitur numerik digunakan sebagai input model melalui tahapan preprocessing yang telah ditentukan dalam pipeline.
 
-**Fitur Kategorikal**
+#### Fitur Kategorikal
 
-Fitur kategorikal diproses menggunakan metode `OneHotEncoder` untuk mengubah nilai kategorikal menjadi representasi numerik yang dapat diproses oleh model.
+Fitur kategorikal diproses menggunakan metode **OneHotEncoder** untuk mengubah nilai kategorikal menjadi representasi numerik yang dapat diproses oleh model.
 
-**Pipeline Model**
+#### Pipeline Model
 
-Seluruh tahapan preprocessing dan algoritma Gradient Boosting Regressor dibungkus dalam satu objek `Pipeline` dari scikit-learn.
+Seluruh tahapan preprocessing dan algoritma Gradient Boosting Regressor dibungkus dalam satu objek **Pipeline** dari scikit-learn.
 
 Pendekatan ini memungkinkan proses preprocessing dan prediksi dilakukan secara konsisten, baik ketika model dilatih maupun ketika digunakan untuk menghasilkan prediksi baru.
 
@@ -350,8 +377,8 @@ Model dan metadata disimpan dalam format `.joblib` agar dapat digunakan kembali 
 
 | File | Ukuran | Keterangan |
 |---|---|---|
-| `model_harga_mobil.joblib` | ~547 KB | Menyimpan pipeline preprocessing dan model Gradient Boosting Regressor yang telah dilatih |
-| `opsi_form_web.joblib` | ~945 B | Menyimpan metadata pilihan form dan tahun acuan |
+| `model_harga_mobil.joblib` | ~547 KB | Menyimpan pipeline preprocessing dan model Gradient Boosting Regressor yang telah dilatih. |
+| `opsi_form_web.joblib` | ~945 B | Menyimpan metadata pilihan form dan tahun acuan. |
 
 ---
 
@@ -361,14 +388,14 @@ Berikut beberapa permasalahan yang mungkin terjadi ketika melakukan instalasi ma
 
 | Error / Permasalahan | Kemungkinan Penyebab | Solusi |
 |---|---|---|
-| `AttributeError: _RemainderColsList` | Ketidakcocokan versi scikit-learn ketika memuat model | Gunakan versi scikit-learn yang sama dengan versi training, yaitu `1.6.1` |
-| `InconsistentVersionWarning` | Versi scikit-learn berbeda dengan versi ketika model disimpan | Samakan versi scikit-learn dengan lingkungan training |
-| `ModuleNotFoundError: No module named 'joblib'` | Library joblib belum terinstal atau virtual environment belum aktif | Aktifkan virtual environment dan jalankan `pip install -r requirements.txt` |
-| `FileNotFoundError: model_harga_mobil.joblib` | File model tidak ditemukan | Pastikan file model tersedia di direktori project |
-| Model prediction error terkait ABI | Ketidakcocokan versi library atau binary dependency | Periksa kompatibilitas versi NumPy, pandas, dan scikit-learn |
-| Streamlit meminta email onboarding | Streamlit baru pertama kali dijalankan | Ikuti instruksi onboarding atau tekan Enter jika ingin melewatinya |
-| `use_container_width` deprecated | Menggunakan parameter Streamlit yang sudah deprecated | Sesuaikan kode dengan API terbaru, misalnya `width="stretch"` |
-| Background tidak muncul | Nama file atau lokasi gambar tidak sesuai | Pastikan nama file `bg_mobil.jpg` dan path sudah benar |
+| `AttributeError: _RemainderColsList` | Ketidakcocokan versi scikit-learn ketika memuat model. | Gunakan versi scikit-learn yang sama dengan versi training, yaitu `1.6.1`. |
+| `InconsistentVersionWarning` | Versi scikit-learn berbeda dengan versi ketika model disimpan. | Samakan versi scikit-learn dengan lingkungan training. |
+| `ModuleNotFoundError: No module named 'joblib'` | Library joblib belum terinstal atau virtual environment belum aktif. | Aktifkan virtual environment dan jalankan `pip install -r requirements.txt`. |
+| `FileNotFoundError: model_harga_mobil.joblib` | File model tidak ditemukan. | Pastikan file model tersedia di direktori project. |
+| Model prediction error terkait ABI | Ketidakcocokan versi library atau binary dependency. | Periksa kompatibilitas versi NumPy, pandas, dan scikit-learn. |
+| Streamlit meminta email onboarding | Streamlit baru pertama kali dijalankan. | Ikuti instruksi onboarding atau tekan Enter jika ingin melewatinya. |
+| `use_container_width deprecated` | Menggunakan parameter Streamlit yang sudah deprecated. | Sesuaikan kode dengan API terbaru, misalnya `width="stretch"`. |
+| Halaman kosong / duplikasi menu | Folder `pages/` bertabrakan dengan navigasi kustom. | Ganti nama folder `pages/` menjadi `halaman/` agar Streamlit tidak mendeteksinya sebagai multipage native. |
 
 ### Mengecek Versi Library
 
@@ -429,15 +456,15 @@ pip install -r requirements.txt
 
 Dataset yang digunakan dalam pengembangan model Machine Learning berasal dari Kaggle.
 
-**Nama Dataset:** Used Car Price Prediction Dataset
-
-**Kontributor:** taeefnajib
-
-**Platform:** Kaggle
+| Informasi | Detail |
+|---|---|
+| **Nama Dataset** | Used Car Price Prediction Dataset |
+| **Kontributor** | taeefnajib |
+| **Platform** | Kaggle |
 
 **Link Dataset:**
 
-https://www.kaggle.com/datasets/taeefnajib/used-car-price-prediction-dataset
+[Used Car Price Prediction Dataset – Kaggle](https://www.kaggle.com/datasets/taeefnajib/used-car-price-prediction-dataset)
 
 Dataset tersebut berisi informasi kendaraan bekas yang digunakan sebagai data historis untuk melatih model dalam mempelajari hubungan antara spesifikasi kendaraan dan harga jualnya.
 
@@ -447,7 +474,7 @@ Data historis tersebut menjadi dasar bagi model untuk menghasilkan estimasi harg
 
 ## ⚠️ Disclaimer
 
-Aplikasi ini dikembangkan untuk **tujuan edukasi dan demonstrasi penerapan Machine Learning**, khususnya dalam memprediksi harga mobil bekas menggunakan algoritma regresi.
+Aplikasi ini dikembangkan untuk tujuan edukasi dan demonstrasi penerapan Machine Learning, khususnya dalam memprediksi harga mobil bekas menggunakan algoritma regresi.
 
 Estimasi harga yang dihasilkan memiliki beberapa keterbatasan:
 
@@ -462,5 +489,5 @@ Oleh karena itu, hasil estimasi sebaiknya digunakan sebagai referensi awal dan b
 ---
 
 <p align="center">
-  Dibuat dengan ❤️ menggunakan Streamlit + scikit-learn
+  Dibuat dengan ❤️ menggunakan <b>Streamlit + scikit-learn</b>
 </p>
