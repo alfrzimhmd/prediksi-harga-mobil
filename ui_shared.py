@@ -19,9 +19,24 @@ def apply_custom_css():
         }
 
         [data-testid="stSidebar"] {
-            background: rgba(15, 15, 15, 0.85) !important;
+            background: rgba(15, 15, 15, 0.92) !important;
             backdrop-filter: blur(10px);
             border-right: 2px solid #E53935;
+        }
+
+        /* Pastikan semua teks sidebar, label widget, checkbox, radio, dan tab berwarna terang */
+        [data-testid="stSidebar"] p,
+        [data-testid="stSidebar"] label,
+        [data-testid="stSidebar"] span,
+        [data-testid="stWidgetLabel"] p,
+        [data-testid="stWidgetLabel"] label,
+        [data-testid="stCheckbox"] label p,
+        [data-testid="stCheckbox"] span,
+        [data-testid="stRadio"] label p,
+        [data-testid="stMetricLabel"] p,
+        button[data-baseweb="tab"] p {
+            color: #F0F0F0 !important;
+            font-family: 'Rajdhani', sans-serif !important;
         }
 
         h1, h2, h3, h4, h5 {
@@ -31,25 +46,39 @@ def apply_custom_css():
             color: #FFFFFF !important;
         }
         h1 { text-shadow: 0 0 15px rgba(229, 57, 53, 0.8); }
-        
-        p, label { font-family: 'Rajdhani', sans-serif !important; font-size: 1.1rem; }
 
-        div[data-baseweb="select"] > div, .stNumberInput > div > div > input {
+        p, label {
+            font-family: 'Rajdhani', sans-serif !important;
+            font-size: 1.1rem;
+            color: #E0E0E0;
+        }
+
+        /* Selectbox & NumberInput gelap agar serasi */
+        div[data-baseweb="select"] > div,
+        div[data-testid="stNumberInput"] > div,
+        div[data-testid="stNumberInput"] input {
             background-color: #1A1A1A !important;
-            border: 1px solid #333 !important;
-            color: #FFF !important;
+            border-color: #333 !important;
+            color: #FFFFFF !important;
             border-radius: 5px !important;
             transition: all 0.3s ease;
         }
-        div[data-baseweb="select"] > div:hover, .stNumberInput > div > div > input:focus {
+        div[data-testid="stNumberInput"] button {
+            background-color: #262626 !important;
+            color: #FFFFFF !important;
+            border-color: #333 !important;
+        }
+        div[data-baseweb="select"] > div:hover,
+        div[data-testid="stNumberInput"] input:focus {
             border-color: #E53935 !important;
             box-shadow: 0 0 10px rgba(229, 57, 53, 0.5) !important;
         }
 
-        .stButton>button {
+        .stButton>button,
+        div[data-testid="stFormSubmitButton"] > button {
             width: 100%;
             background: linear-gradient(90deg, #B71C1C, #E53935);
-            color: white;
+            color: white !important;
             border: none;
             border-radius: 5px;
             padding: 15px 30px;
@@ -60,7 +89,8 @@ def apply_custom_css():
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);
         }
-        .stButton>button:hover {
+        .stButton>button:hover,
+        div[data-testid="stFormSubmitButton"] > button:hover {
             transform: translateY(-3px);
             box-shadow: 0 8px 25px rgba(229, 57, 53, 0.8);
             background: linear-gradient(90deg, #E53935, #FF5252);
@@ -86,7 +116,7 @@ def apply_custom_css():
             color: #E53935 !important;
             font-family: 'Orbitron', sans-serif !important;
         }
-        
+
         .result-container {
             background: radial-gradient(circle, #2D0000 0%, #080808 100%);
             border: 2px solid #E53935;
